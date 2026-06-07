@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portafolio de Mara Torres — Data Analyst. Proyectos de análisis de datos, SQL, Python y pruebas estadísticas.">
+<meta name="og:title" content="Mara Torres | Data Analyst">
+<meta name="og:description" content="Ingeniera industrial en transición al análisis de datos. Proyectos reales con Python, SQL y estadística aplicada.">
+<title>Mara Torres | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#faf8f4;
+    --ink:#1a1714;
+    --warm:#8b6f47;
+    --accent:#c8956a;
+    --muted:#6b5c4a;
+    --border:#e8e0d5;
+    --tag-bg:#f0ebe3;
+    --projects-bg:#f4f0ea;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 60px;display:flex;justify-content:space-between;align-items:center;
+    background:rgba(250,248,244,0.93);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow 0.3s;
+  }
+  nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.06)}
+  .nav-name{font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink);text-decoration:none}
+  .nav-links{display:flex;gap:32px;align-items:center}
+  .nav-links a{
+    font-size:12px;color:var(--muted);text-decoration:none;
+    letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{
+    padding:8px 20px;border:1.5px solid var(--ink);
+    color:var(--ink)!important;border-radius:2px;
+    transition:background 0.2s,color 0.2s!important;
+  }
+  .nav-cta:hover{background:var(--ink)!important;color:var(--cream)!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all 0.3s}
+  .mobile-menu{
+    display:none;position:fixed;top:61px;left:0;right:0;
+    background:var(--cream);border-bottom:1px solid var(--border);
+    padding:24px 32px;z-index:99;flex-direction:column;gap:20px;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:1px;text-transform:uppercase}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:120px 60px 80px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;top:-150px;right:-100px;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,149,106,0.10) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:'';position:absolute;bottom:-80px;left:-60px;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,111,71,0.06) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:3.5px;text-transform:uppercase;
+    color:var(--accent);font-weight:500;margin-bottom:28px;
+    opacity:0;animation:fadeUp 0.8s 0.1s forwards;
+  }
+  .hero h1{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(52px,8vw,96px);line-height:1.03;
+    color:var(--ink);margin-bottom:36px;
+    opacity:0;animation:fadeUp 0.8s 0.25s forwards;
+  }
+  .hero h1 em{color:var(--accent);font-style:italic}
+  .hero-desc{
+    max-width:560px;font-size:18px;color:var(--muted);
+    font-weight:300;line-height:1.85;margin-bottom:52px;
+    opacity:0;animation:fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-links{
+    display:flex;gap:16px;flex-wrap:wrap;
+    opacity:0;animation:fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-scroll{
+    position:absolute;bottom:40px;left:60px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:12px;
+    opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-scroll::before{
+    content:'';width:40px;height:1px;background:var(--border);display:block;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 32px;border-radius:2px;font-size:13px;
+    font-family:'DM Sans',sans-serif;font-weight:500;
+    text-decoration:none;cursor:pointer;transition:all 0.25s;
+    letter-spacing:0.8px;text-transform:uppercase;
+  }
+  .btn-primary{background:var(--ink);color:var(--cream);border:1.5px solid var(--ink)}
+  .btn-primary:hover{background:var(--warm);border-color:var(--warm)}
+  .btn-outline{border:1.5px solid var(--border);color:var(--muted)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* SECTIONS */
+  section{padding:110px 60px}
+  .section-label{
+    font-size:11px;letter-spacing:4px;text-transform:uppercase;
+    color:var(--accent);font-weight:500;margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(36px,4.5vw,58px);
+    margin-bottom:56px;line-height:1.08;
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:start}
+  .about-text p{color:var(--muted);font-size:16px;margin-bottom:22px;line-height:1.9}
+  .about-text strong{color:var(--ink);font-weight:500}
+  .skills-block{border-top:1.5px solid var(--border);padding-top:36px}
+  .skills-block+.skills-block{margin-top:32px}
+  .skills-block h3{
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--muted);margin-bottom:18px;font-weight:500;
+  }
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    padding:6px 14px;background:var(--tag-bg);
+    border-radius:2px;font-size:12px;color:var(--warm);
+    border:1px solid var(--border);font-weight:500;
+    letter-spacing:0.3px;
+  }
+  .tag.main{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+  /* PROJECTS */
+  .projects-section{background:var(--projects-bg)}
+  .project-card{
+    background:var(--cream);border:1px solid var(--border);
+    margin-bottom:2px;overflow:hidden;
+    transition:border-color 0.3s,box-shadow 0.3s;
+  }
+  .project-card:first-of-type{border-radius:4px 4px 0 0}
+  .project-card:last-of-type{border-radius:0 0 4px 4px}
+  .project-card:hover{border-color:rgba(200,149,106,0.4)}
+  .project-header{
+    padding:44px 52px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+    transition:background 0.2s;
+  }
+  .project-header:hover{background:rgba(200,149,106,0.03)}
+  .project-header-left{display:flex;align-items:center;flex:1;gap:0}
+  .project-number{
+    font-family:'DM Serif Display',serif;font-size:52px;
+    color:var(--border);margin-right:36px;flex-shrink:0;
+    line-height:1;transition:color 0.3s;
+  }
+  .project-card:hover .project-number{color:rgba(200,149,106,0.25)}
+  .project-title{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:8px;line-height:1.2}
+  .project-subtitle{font-size:13px;color:var(--muted);letter-spacing:0.3px}
+  .project-toggle{
+    width:36px;height:36px;border-radius:50%;
+    border:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;color:var(--accent);flex-shrink:0;
+    transition:transform 0.35s,background 0.2s,border-color 0.2s;
+    line-height:1;
+  }
+  .project-toggle.open{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .project-body{
+    max-height:0;overflow:hidden;
+    transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .project-body-inner{
+    padding:0 52px 52px;
+    border-top:1px solid var(--border);
+  }
+  .project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 40px}
+  .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .project-section h4{
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px;font-weight:500;
+  }
+  .project-section p,.project-section li{font-size:15px;color:var(--muted);line-height:1.85}
+  .project-section ul{padding-left:20px}
+  .project-section li{margin-bottom:10px}
+  .result-highlight{
+    background:var(--ink);color:var(--cream);
+    padding:24px 32px;border-radius:2px;
+    font-size:15px;line-height:1.85;margin-top:36px;
+  }
+  .result-highlight strong{color:var(--accent)}
+  .project-link{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:24px;font-size:13px;color:var(--accent);
+    text-decoration:none;letter-spacing:0.5px;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s;
+  }
+  .project-link:hover{border-color:var(--accent)}
+
+  /* CONTACT */
+  .contact-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  }
+  .contact-big{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(40px,5.5vw,68px);line-height:1.08;
+  }
+  .contact-big em{color:var(--accent);font-style:italic;display:block}
+  .contact-sub{margin-top:24px;font-size:16px;color:var(--muted);line-height:1.8;max-width:380px}
+  .contact-links{display:flex;flex-direction:column;gap:2px}
+  .contact-item{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 28px;border:1px solid var(--border);
+    background:var(--cream);
+    text-decoration:none;color:var(--ink);
+    transition:border-color 0.2s,background 0.2s;
+  }
+  .contact-item:first-child{border-radius:4px 4px 0 0}
+  .contact-item:last-child{border-radius:0 0 4px 4px}
+  .contact-item:hover{border-color:var(--accent);background:rgba(200,149,106,0.03)}
+  .contact-item:hover .contact-arrow{color:var(--accent)}
+  .contact-item-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+  .contact-item-value{font-size:15px;font-weight:500;color:var(--ink)}
+  .contact-arrow{color:var(--border);font-size:18px;transition:color 0.2s}
+
+  /* FOOTER */
+  footer{
+    padding:32px 60px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--cream);
+  }
+  footer p{font-size:12px;color:var(--muted);letter-spacing:0.5px}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:16px 28px}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .hero{padding:100px 28px 80px}
+    .hero-scroll{left:28px}
+    section{padding:72px 28px}
+    .about-grid{grid-template-columns:1fr;gap:48px}
+    .project-header{padding:32px 28px}
+    .project-body-inner{padding:0 28px 36px}
+    .project-number{font-size:36px;margin-right:24px}
+    .project-title{font-size:21px}
+    .project-grid{grid-template-columns:1fr;gap:32px}
+    .contact-inner{grid-template-columns:1fr;gap:48px}
+    footer{padding:24px 28px;flex-direction:column;gap:8px;text-align:center}
+  }
+  @media(max-width:480px){
+    .hero h1{font-size:44px}
+    .btn{padding:12px 22px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-name">Mara Torres</a>
+  <div class="nav-links">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto" class="nav-cta">Contacto</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre-mi" onclick="closeMenu()">Sobre mí</a>
+  <a href="#proyectos" onclick="closeMenu()">Proyectos</a>
+  <a href="#contacto" onclick="closeMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <p class="hero-eyebrow">Data Analyst &nbsp;·&nbsp; Saltillo, México</p>
+  <h1>Datos que<br>cuentan una <em>historia.</em></h1>
+  <p class="hero-desc">
+    Ingeniera industrial en transición al análisis de datos. Transformo datasets complejos en decisiones claras, combinando rigor estadístico con visión de negocio.
+  </p>
+  <div class="hero-links">
+    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+    <a href="https://www.linkedin.com/in/maratorres/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+  </div>
+  <span class="hero-scroll">Desplázate para explorar</span>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <p class="section-label">Sobre mí</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Soy <strong>ingeniera industrial</strong> con experiencia en entornos de manufactura, mejora continua y seguimiento de KPIs operativos. Esa formación me dio algo que no se aprende en un bootcamp: saber qué pregunta hacerle a los datos antes de abrir el dataset.</p>
+      <p>Hoy me estoy formando como <strong>Data Analyst</strong> a través del programa TripleTen, donde he trabajado en proyectos reales de análisis estadístico, pruebas A/B y consultas SQL sobre bases de datos relacionales.</p>
+      <p>Me interesa el cruce entre los datos y las decisiones operativas: dónde está la ineficiencia, por qué ocurre y qué se puede hacer al respecto.</p>
+    </div>
+    <div>
+      <div class="skills-block">
+        <h3>Lenguajes y herramientas</h3>
+        <div class="skill-tags">
+          <span class="tag main">Python</span>
+          <span class="tag main">SQL</span>
+          <span class="tag main">Pandas</span>
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="skills-block">
+        <h3>Capacidades analíticas</h3>
+        <div class="skill-tags">
+          <span class="tag">EDA</span>
+          <span class="tag">Pruebas A/B</span>
+          <span class="tag">Pruebas de hipótesis</span>
+          <span class="tag">Análisis estadístico</span>
+          <span class="tag">Limpieza de datos</span>
+          <span class="tag">Análisis de embudos</span>
+          <span class="tag">Visualización de datos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="projects-section" id="proyectos">
+  <p class="section-label">Proyectos seleccionados</p>
+  <p class="section-title">Trabajo real,<br>decisiones reales.</p>
+
+  <!-- PROYECTO 1 -->
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)" role="button" aria-expanded="false">
+      <div class="project-header-left">
+        <span class="project-number">01</span>
+        <div>
+          <p class="project-title">Identificación de operadores ineficaces</p>
+          <p class="project-subtitle">Telecom &nbsp;·&nbsp; Python &nbsp;·&nbsp; Análisis estadístico &nbsp;·&nbsp; Pruebas de hipótesis</p>
+        </div>
+      </div>
+      <span class="project-toggle">+</span>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div class="project-tags">
+          <span class="tag main">Python</span>
+          <span class="tag main">Pandas</span>
+          <span class="tag">Scipy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Mann-Whitney U</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Análisis de percentiles</span>
+        </div>
+        <div class="project-grid">
+          <div>
+            <div class="project-section">
+              <h4>El problema</h4>
+              <p>CallMeMaybe, empresa de telecomunicaciones, necesitaba identificar cuáles operadores de su red de supervisores estaban generando cuellos de botella: llamadas perdidas excesivas, tiempos de espera elevados y baja tasa de llamadas salientes.</p>
+            </div>
+            <div class="project-section" style="margin-top:28px">
+              <h4>Preguntas clave</h4>
+              <ul>
+                <li>¿Qué umbrales definen el "bajo rendimiento" de un operador?</li>
+                <li>¿Las diferencias observadas son estadísticamente significativas?</li>
+                <li>¿Existe un patrón entre tipo de operador y métricas de ineficiencia?</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="project-section">
+              <h4>Metodología</h4>
+              <ul>
+                <li>Limpieza y validación del dataset de llamadas (CSV)</li>
+                <li>Cálculo de métricas por operador: tasa de llamadas perdidas, tiempo de espera promedio, volumen de llamadas salientes</li>
+                <li>Definición de umbrales de ineficiencia usando el percentil 90</li>
+                <li>Prueba Mann-Whitney U para validar diferencias entre grupos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="result-highlight">
+          <strong>Resultado:</strong> Se identificaron <strong>74 operadores ineficaces</strong> con base en criterios estadísticos objetivos. Los operadores flaggeados mostraban tasas de llamadas perdidas entre 2.3× y 4.1× por encima de la mediana del grupo. El análisis entrega una lista accionable para el equipo de RRHH.
+        </div>
+        <a href="#" class="project-link">Ver repositorio en GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTO 2 -->
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)" role="button" aria-expanded="false">
+      <div class="project-header-left">
+        <span class="project-number">02</span>
+        <div>
+          <p class="project-title">Análisis de prueba A/B — Sistema de recomendaciones</p>
+          <p class="project-subtitle">E-commerce &nbsp;·&nbsp; Python &nbsp;·&nbsp; Pruebas de hipótesis &nbsp;·&nbsp; Análisis de embudos</p>
+        </div>
+      </div>
+      <span class="project-toggle">+</span>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div class="project-tags">
+          <span class="tag main">Python</span>
+          <span class="tag main">Pandas</span>
+          <span class="tag">Prueba Z</span>
+          <span class="tag">Análisis de embudos</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Visualización</span>
+        </div>
+        <div class="project-grid">
+          <div>
+            <div class="project-section">
+              <h4>El problema</h4>
+              <p>Evaluar si un nuevo sistema de recomendaciones mejoraba la conversión de usuarios en al menos un 10%, comparando el comportamiento del Grupo A (control) vs Grupo B (nuevo sistema) a través de un embudo de eventos clave.</p>
+            </div>
+            <div class="project-section" style="margin-top:28px">
+              <h4>Preguntas clave</h4>
+              <ul>
+                <li>¿El Grupo B supera el umbral del 10% de mejora en conversión?</li>
+                <li>¿Los grupos son comparables o hay problemas metodológicos?</li>
+                <li>¿En qué etapa del embudo se producen las mayores diferencias?</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="project-section">
+              <h4>Metodología</h4>
+              <ul>
+                <li>Limpieza de datos: eliminación de duplicados, verificación de solapamiento entre grupos</li>
+                <li>Construcción del embudo de conversión por etapas</li>
+                <li>Prueba Z para diferencias de proporciones entre grupos en cada etapa</li>
+                <li>Evaluación de problemas metodológicos: desequilibrio de muestras y campañas concurrentes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="result-highlight">
+          <strong>Resultado:</strong> El Grupo B <strong>no alcanzó el umbral de mejora del 10%</strong>. Se detectaron problemas metodológicos relevantes: solapamiento entre grupos, desequilibrio en el tamaño de las muestras y campañas de marketing concurrentes. Recomendación: no implementar el nuevo sistema y rediseñar la prueba.
+        </div>
+        <a href="#" class="project-link">Ver repositorio en GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTO 3 -->
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)" role="button" aria-expanded="false">
+      <div class="project-header-left">
+        <span class="project-number">03</span>
+        <div>
+          <p class="project-title">Consultas SQL sobre base de datos de libros</p>
+          <p class="project-subtitle">Editorial &nbsp;·&nbsp; SQL &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Análisis de negocio</p>
+        </div>
+      </div>
+      <span class="project-toggle">+</span>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div class="project-tags">
+          <span class="tag main">SQL</span>
+          <span class="tag main">PostgreSQL</span>
+          <span class="tag">JOINs</span>
+          <span class="tag">Subqueries</span>
+          <span class="tag">Agregaciones</span>
+          <span class="tag">Análisis de negocio</span>
+        </div>
+        <div class="project-grid">
+          <div>
+            <div class="project-section">
+              <h4>El problema</h4>
+              <p>Extraer insights de negocio de una base de datos relacional de una editorial: comportamiento de usuarios, popularidad de libros, rendimiento de editoriales y patrones de reseñas para orientar decisiones de catálogo.</p>
+            </div>
+            <div class="project-section" style="margin-top:28px">
+              <h4>Preguntas clave</h4>
+              <ul>
+                <li>¿Cuántos libros fueron publicados después de cierta fecha?</li>
+                <li>¿Qué editoriales tienen mayor volumen y mejor rating?</li>
+                <li>¿Qué autores concentran más reseñas con calificaciones altas?</li>
+                <li>¿Cuál es el perfil de los usuarios más activos?</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="project-section">
+              <h4>Metodología</h4>
+              <ul>
+                <li>Exploración del esquema relacional: tablas de libros, autores, editoriales, reseñas y calificaciones</li>
+                <li>Queries con múltiples JOINs, filtros y agrupaciones</li>
+                <li>Subqueries para rankings y filtros condicionales</li>
+                <li>Interpretación de resultados en clave de decisión editorial</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="result-highlight">
+          <strong>Resultado:</strong> Se respondieron <strong>5 preguntas de negocio clave</strong> con SQL puro, identificando los autores con mejor ratio calificación/reseñas y el perfil de usuarios que generan más contenido. El análisis sirve como base para estrategias de adquisición de catálogo.
+        </div>
+        <a href="#" class="project-link">Ver repositorio en GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-label">Contacto</p>
+  <div class="contact-inner">
+    <div>
+      <p class="contact-big">¿Hablamos<br>sobre <em>datos?</em></p>
+      <p class="contact-sub">Estoy en búsqueda activa de oportunidades en análisis de datos. Si tienes un proyecto, una vacante o simplemente quieres conectar, escríbeme.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:maravtorres@gmail.com" class="contact-item">
+        <span>
+          <span class="contact-item-label">Correo</span>
+          <span class="contact-item-value">maravtorres@gmail.com</span>
+        </span>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/maratorres/" target="_blank" rel="noopener" class="contact-item">
+        <span>
+          <span class="contact-item-label">LinkedIn</span>
+          <span class="contact-item-value">linkedin.com/in/maratorres</span>
+        </span>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="https://github.com/" target="_blank" rel="noopener" class="contact-item">
+        <span>
+          <span class="contact-item-label">GitHub</span>
+          <span class="contact-item-value">github.com/maratorres</span>
+        </span>
+        <span class="contact-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Mara Torres &nbsp;·&nbsp; Data Analyst</p>
+  <p>Saltillo, Coahuila, México</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);
+  });
+
+  // Mobile menu
+  function toggleMenu(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu(){
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Project accordion with smooth animation
+  function toggleProject(header){
+    const body = header.nextElementSibling;
+    const icon = header.querySelector('.project-toggle');
+    const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+
+    // Close all
+    document.querySelectorAll('.project-body').forEach(b => {
+      b.style.maxHeight = '0px';
+    });
+    document.querySelectorAll('.project-toggle').forEach(i => {
+      i.classList.remove('open');
+    });
+    document.querySelectorAll('.project-header').forEach(h => {
+      h.setAttribute('aria-expanded','false');
+    });
+
+    // Open clicked if it was closed
+    if(!isOpen){
+      body.style.maxHeight = body.scrollHeight + 'px';
+      icon.classList.add('open');
+      header.setAttribute('aria-expanded','true');
+    }
+  }
+
+  // Initialize all project bodies as closed
+  document.querySelectorAll('.project-body').forEach(b => {
+    b.style.maxHeight = '0px';
+  });
+</script>
+</body>
+</html>
